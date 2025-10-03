@@ -5,7 +5,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AppProvider } from "./context/AppContext";
 import { ModeProvider } from "./hooks/use-mode";
-import UnifiedLayout from "@/components/unified-layout";
 import LayoutWithSidebar from "@/components/layout-with-sidebar";
 import { useLocation } from "wouter";
 import { useEffect } from "react";
@@ -54,7 +53,6 @@ const queryClient = new QueryClient({
 
 function Router() {
   const [location] = useLocation();
-  const isLandingOrDemo = location === '/' || location.startsWith('/demo');
 
   // Scroll to top on route change
   useEffect(() => {
@@ -78,13 +76,6 @@ function Router() {
       <Route path="/gdpr" component={GDPR} />
       <Route path="/contact" component={Contact} />
       <Route path="/tools" component={Tools} />
-      
-      {/* Demo Route - No Layout */}
-      <Route path="/demo" component={() => {
-        import("@/pages/demo").then(module => module.default);
-        const Demo = require("@/pages/demo").default;
-        return <Demo />;
-      }} />
       
       {/* Consumer Routes - With Sidebar Layout */}
       <Route path="/consumer" component={() => (
