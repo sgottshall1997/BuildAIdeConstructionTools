@@ -1,0 +1,51 @@
+{
+  "default": {
+    "title": "Ready to Build Smarter?",
+    "subtitle": "Join our early access program and get premium features at launch pricing.",
+    "primaryButtonText": "Get Early Access",
+    "secondaryButtonText": "View Features First",
+    "disclaimer": "No credit card required • 14-day free trial • Cancel anytime"
+  },
+  "/": {
+    "title": "Ready to Build Smarter?",
+    "subtitle": "Join our early access program and get premium features at launch pricing.",
+    "primaryButtonText": "Get Early Access",
+    "secondaryButtonText": "View Features First",
+    "disclaimer": "No credit card required • 14-day free trial • Cancel anytime"
+  },
+  "/tools": {
+    "title": "Ready to Build Smarter?",
+    "subtitle": "Join our early access program and get premium features at launch pricing.",
+    "primaryButtonText": "Get Early Access",
+    "secondaryButtonText": "View Features First",
+    "disclaimer": "No credit card required • 14-day free trial • Cancel anytime"
+  },
+  "/privacy-policy": {
+    "title": "Questions About Privacy?",
+    "subtitle": "If you have any questions about this Privacy Policy or how we handle your data, please contact us.",
+    "primaryButtonText": "Get Early Access",
+    "secondaryButtonText": "Contact Us",
+    "disclaimer": "We're committed to transparency and will respond to your privacy inquiries promptly."
+  },
+  "/contact-us": {
+    "title": "Ready to Build Smarter?",
+    "subtitle": "Join our early access program and get premium features at launch pricing.",
+    "primaryButtonText": "Get Early Access",
+    "secondaryButtonText": "View Features First",
+    "disclaimer": "No credit card required • 14-day free trial • Cancel anytime"
+  },
+  "/about": {
+    "title": "Ready to Build Smarter?",
+    "subtitle": "Join our early access program and get premium features at launch pricing.",
+    "primaryButtonText": "Get Early Access",
+    "secondaryButtonText": "View Features First",
+    "disclaimer": "No credit card required • 14-day free trial • Cancel anytime"
+  },
+  "/terms-of-service": {
+    "title": "Questions About These Terms?",
+    "subtitle": "If you have any questions about these Terms of Service, please contact our support team.",
+    "primaryButtonText": "Get Early Access",
+    "secondaryButtonText": "Contact Us",
+    "disclaimer": "We're here to help clarify any aspect of our service agreement."
+  }
+}

@@ -1,0 +1,122 @@
+REPLIT AGENT PROMPT: Migrate to New BuildAIde Architecture
+
+ROLE: Full-Stack Refactoring Specialist
+
+OBJECTIVE: Systematically migrate the current BuildAIde codebase to use the improved architecture from New BuildAIde/, which features better organization with separated controllers, services, routes, and AI prompts.
+
+CURRENT STATE:
+
+Main codebase: /workspace/ (root level)
+New architecture: /workspace/New BuildAIde/
+KEY ARCHITECTURAL IMPROVEMENTS IN NEW BUILDAIDE:
+
+Backend Structure (New BuildAIde/server/src/):
+
+controllers/ - Request handling separated by domain (ai, auth, material, etc.)
+services/ - Business logic layer (ai.service.ts, storage.service.ts, etc.)
+routes/ - Route definitions organized by feature
+ai-prompts/ - Centralized AI prompt templates
+interfaces/ - TypeScript interfaces for type safety
+middlewares/ - Reusable middleware (multer, auth, etc.)
+openAi-instance/ - Centralized OpenAI client configuration
+Frontend Improvements (New BuildAIde/client/src/):
+
+Better component organization with feature-based folders
+Improved interfaces and type definitions
+Enhanced UI components with consistent patterns
+MIGRATION TASKS:
+
+Phase 1: Backend Migration
+
+Copy New Architecture Structure:
+
+Copy New BuildAIde/server/src/ structure to server/src/
+Preserve existing server/ root files (index.ts, routes.ts, vite.ts)
+Migrate Controllers:
+
+Move all endpoint logic from server/routes.ts into appropriate controllers in server/src/controllers/
+Use the new controller pattern from New BuildAIde/server/src/controllers/ai/ai.controller.ts
+Organize by domain: ai, material, property, schedule, expense, etc.
+Migrate Services:
+
+Extract business logic from routes into services in server/src/services/
+Follow the pattern in New BuildAIde/server/src/services/ai/ai.service.ts
+Separate concerns: AI operations, storage, cost calculations, data refresh
+Centralize AI Prompts:
+
+Move all AI prompts to server/src/ai-prompts/
+Use the prompt factory pattern from New BuildAIde/server/src/ai-prompts/
+Create prompt modules: ai-assistant, bid-generator, permit-guidance, etc.
+Update Routes:
+
+Refactor server/routes.ts to import from new route modules
+Create route files in server/src/routes/ following New BuildAIde/server/src/routes/ pattern
+Each route file should import its controller and define endpoints
+Create OpenAI Instance:
+
+Set up server/src/openAi-instance/index.ts for centralized OpenAI client
+Replace scattered OpenAI client instantiations with this singleton
+Add Type Safety:
+
+Copy interfaces from New BuildAIde/server/src/interfaces/
+Add proper TypeScript typing throughout backend
+Phase 2: Frontend Migration
+
+Update Component Organization:
+
+Review components in New BuildAIde/client/src/components/
+Update current components to match new patterns
+Maintain existing functionality while improving structure
+Enhance Interfaces:
+
+Copy interface definitions from New BuildAIde/client/src/interfaces/
+Apply to existing components for better type safety
+Update Pages:
+
+Compare pages in both versions
+Migrate improved patterns from New BuildAIde/client/src/pages/
+Keep all existing tools functional
+Phase 3: Integration & Testing
+
+Update Main Entry Points:
+
+Ensure server/index.ts properly imports from new structure
+Update route registration to use new modular routes
+Verify all API endpoints still work
+Environment Configuration:
+
+Verify .env has all required variables
+Update any config files if needed
+Test All Tools:
+
+Bid Generator
+Budget Planner
+Material Prices
+AI Assistant
+Expense Tracker
+All other tools in the app
+IMPLEMENTATION GUIDELINES:
+
+Keep All Existing Functionality: Don't remove any features, only reorganize
+Maintain API Compatibility: Ensure all existing frontend calls still work
+Use New Patterns: Follow the cleaner architecture from New BuildAIde
+Preserve Data: Don't modify server/data/ files during migration
+Test Incrementally: Migrate one domain at a time (start with AI, then material, etc.)
+PRIORITY ORDER:
+
+AI services and controllers (most complex)
+Material pricing services
+Property analysis services
+Schedule and expense tracking
+Utility and helper services
+EXPECTED OUTCOME:
+
+A cleaner, more maintainable codebase with:
+
+Separated concerns (controllers, services, routes)
+Centralized AI prompts
+Better type safety
+Improved code organization
+All existing features working
+Easier to add new features going forward
+START WITH: Migrate the AI controller and services first, as they're the most complex and used across multiple tools.
