@@ -1,0 +1,70 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import Footer from "@/components/footer";
+import { Briefcase, Users, Rocket } from "lucide-react";
+import { Link } from "wouter";
+
+export default function Careers() {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50">
+      <div className="max-w-4xl mx-auto px-4 py-16">
+        <div className="text-center mb-16">
+          <Badge className="mb-6 bg-purple-100 text-purple-800 border-purple-200 px-4 py-2">
+            <Briefcase className="w-4 h-4 mr-2" />
+            Join Our Team
+          </Badge>
+          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+            Careers at BuildAIde
+          </h1>
+          <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+            We're building the future of construction technology. Join us on this exciting journey!
+          </p>
+        </div>
+
+        <Card className="mb-12 border-2 border-purple-200">
+          <CardContent className="p-8 text-center">
+            <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <Rocket className="w-8 h-8 text-purple-600" />
+            </div>
+            <h2 className="text-2xl font-bold text-slate-900 mb-4">Coming Soon</h2>
+            <p className="text-lg text-slate-600 leading-relaxed mb-6">
+              We're currently setting up our careers page. Check back soon for exciting opportunities to join our team!
+            </p>
+            <p className="text-slate-600 mb-6">
+              In the meantime, feel free to reach out to us if you're interested in working with us.
+            </p>
+            <Link href="/" className="inline-block">
+              <button className="px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
+                Back to Home
+              </button>
+            </Link>
+          </CardContent>
+        </Card>
+
+        <div className="grid md:grid-cols-2 gap-8 mb-12">
+          <Card>
+            <CardContent className="p-6">
+              <Users className="w-8 h-8 text-blue-600 mb-4" />
+              <h3 className="text-lg font-semibold text-slate-900 mb-2">Great Team Culture</h3>
+              <p className="text-slate-600 text-sm">
+                Work with talented, passionate people who are revolutionizing the construction industry.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardContent className="p-6">
+              <Rocket className="w-8 h-8 text-purple-600 mb-4" />
+              <h3 className="text-lg font-semibold text-slate-900 mb-2">Innovation First</h3>
+              <p className="text-slate-600 text-sm">
+                Be at the forefront of AI and construction technology innovation.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+
+      <Footer />
+    </div>
+  );
+}

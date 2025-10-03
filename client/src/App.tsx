@@ -11,8 +11,6 @@ import { useLocation } from "wouter";
 import { useEffect } from "react";
 import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
-import ConsumerDashboard from "@/pages/consumer-dashboard";
-import ConsumerDashboardFixed from "@/pages/consumer-dashboard-fixed";
 import ConsumerDashboardEnhanced from "@/pages/consumer-dashboard-enhanced";
 import Estimator from "@/pages/estimator-new";
 import MaterialPrices from "@/pages/material-prices";
@@ -37,6 +35,13 @@ import About from "@/pages/static/about";
 import PrivacyPolicy from "@/pages/static/privacy-policy";
 import TermsOfService from "@/pages/static/terms-of-service";
 import HowItWorks from "@/pages/static/how-it-works";
+import Careers from "@/pages/static/careers";
+import Press from "@/pages/static/press";
+import Blog from "@/pages/static/blog";
+import CookiePolicy from "@/pages/static/cookies";
+import GDPR from "@/pages/static/gdpr";
+import Contact from "@/pages/static/contact";
+import Tools from "@/pages/static/tools";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -66,6 +71,13 @@ function Router() {
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/terms-of-service" component={TermsOfService} />
       <Route path="/how-it-works" component={HowItWorks} />
+      <Route path="/careers" component={Careers} />
+      <Route path="/press" component={Press} />
+      <Route path="/blog" component={Blog} />
+      <Route path="/cookies" component={CookiePolicy} />
+      <Route path="/gdpr" component={GDPR} />
+      <Route path="/contact" component={Contact} />
+      <Route path="/tools" component={Tools} />
       
       {/* Demo Route - No Layout */}
       <Route path="/demo" component={() => {
