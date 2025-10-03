@@ -1,5 +1,6 @@
 import { buildAI2 } from '@/assets/svg'
 import { CustomButton } from '@/components/custom-button'
+import { Link } from 'wouter'
 import React from 'react'
 
 const HeroContent = () => {
@@ -18,7 +19,9 @@ const HeroContent = () => {
                     you're a contractor or a homeowner.</p>
             </div>
             <div className='flex gap-[20px] mt-[30px] lg:mt-[50px]'>
-                <CustomButton bgColor='white' textColor="black" hoverTextColor='white' borderColor='white' className='px-[20px] md:px-[46px]  py-[4] md:py-[14px] text-black hover:text-white text-xs lg:text-base'>Our Services</CustomButton>
+                <Link href="/tools" data-testid="link-enter-tools">
+                    <CustomButton bgColor='white' textColor="black" hoverTextColor='white' borderColor='white' className='px-[20px] md:px-[46px]  py-[4] md:py-[14px] text-black hover:text-white text-xs lg:text-base' data-testid="button-enter-tools">Enter Tools</CustomButton>
+                </Link>
                 <CustomButton variant='outlined' borderColor="yellow" hoverTextColor='#2A2A2A' className='py-[4px] md:py-[14px] px-[18px] md:px-[44px] text-xs lg:text-base'>Contact Now</CustomButton>
             </div>
         </div>

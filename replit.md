@@ -116,6 +116,10 @@ BuildAIde is a comprehensive AI-powered construction and renovation assistant de
 
 ## Changelog
 
+- October 3, 2025: Added "Enter Tools" button in hero section for direct access to tools page
+- October 3, 2025: Completed full codebase reorganization - migrated from New BuildAIde to root with improved MVC architecture
+- October 3, 2025: Preserved authentication code in AuthForFutureIntegration/ for future integration
+- October 3, 2025: Archived 30+ old files to OldToolCode/ with comprehensive documentation
 - June 26, 2025: Secured development partnership with experienced construction tech developer (Tenna background)
 - June 26, 2025: Established milestone-based development plan focusing on bug fixes, UX optimization for seniors, and authentication
 - June 25, 2025: Initial setup
