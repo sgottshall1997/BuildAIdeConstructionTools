@@ -144,3 +144,23 @@ export const insertUserSchema = createInsertSchema(users).pick({
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+// Material categories and prices tables
+export const material_categories = pgTable("material_categories", {
+  id: text("id").primaryKey(), // e.g., "plumbing", "roofing"
+  name: text("name").notNull(), // e.g., "Plumbing"
+});
+
+export const material_prices = pgTable("material_prices", {
+  id: serial("id").primaryKey(),
+  category: text("category").notNull().references(() => material_categories.id),
+  name: text("name").notNull(),
+  trend: text("trend").notNull(),
+  unit: text("unit").notNull(),
+  changePercent: real("change_percentage"),
+  currentPrice: real("current_price"),
+  lastUpdate: timestamp("last_update").defaultNow(),
+});
+
+export type MaterialCategory = typeof material_categories.$inferSelect;
+export type MaterialPrice = typeof material_prices.$inferSelect;
