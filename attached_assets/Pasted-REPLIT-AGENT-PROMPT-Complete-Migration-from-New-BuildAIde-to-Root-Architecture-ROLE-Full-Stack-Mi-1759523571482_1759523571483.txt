@@ -1,0 +1,158 @@
+REPLIT AGENT PROMPT: Complete Migration from New BuildAIde to Root Architecture
+
+ROLE: Full-Stack Migration Specialist
+
+OBJECTIVE: Migrate all backend services, controllers, routes, AI prompts, and frontend components from New BuildAIde/ to the root-level codebase, excluding authentication logic. Ensure the application uses the modern modular architecture with proper separation of concerns.
+
+CONTEXT:
+
+Current root code uses old monolithic architecture (server/ai.ts, server/routes.ts, server/costEngine.ts)
+New BuildAIde has modern modular architecture with controllers/, services/, routes/, ai-prompts/
+Need to migrate everything EXCEPT authentication (skip all auth-related files)
+MIGRATION TASKS:
+
+1. Backend Architecture Migration
+A. AI Services & Controllers
+Migrate from New BuildAIde/server/src/:
+
+✅ services/ai/ai.service.ts → server/src/services/ai/ai.service.ts
+✅ controllers/ai/ai.controller.ts → server/src/controllers/ai/ai.controller.ts
+✅ routes/ai/ai.route.ts → server/src/routes/ai/ai.route.ts
+B. AI Prompts (Centralized)
+Migrate all prompt files from New BuildAIde/server/src/ai-prompts/:
+
+ai-assistant/ai-assistant-prompt.ts
+bid-generator/bid-generator.ts
+permit-guidance/index.ts
+permit-skip/index.ts
+project-timeline/index.ts
+C. Cost Engine
+Migrate modular cost engine:
+
+services/cost-engine/costEngine.service.ts
+controllers/cost-engine/costEngine.controller.ts
+routes/cost-engine/costEngine.route.ts
+D. Property Services
+Migrate property-related services:
+
+services/property-analysis/propertyAnalysis.service.ts
+services/property-search/propertySearch.service.ts
+controllers/property/property.controller.ts
+routes/property/property.route.ts
+E. Additional Controllers & Services
+Migrate all remaining from New BuildAIde/server/src/:
+
+AI Renovation (controllers/ai-renovation/, routes/ai-renovation/)
+Benchmark Marketing (controllers/bench-marketing/, routes/bench-marketing/)
+Contractor (controllers/contractor/, routes/contractor/)
+Expense (controllers/expense/, routes/expense/)
+Feedback (controllers/feedback/, routes/feedback/)
+Flip (controllers/flip/, routes/flip/)
+Material (controllers/material/, routes/material/)
+Portfolio (controllers/portfolio/, routes/portfolio/)
+Project Insights (controllers/project-insights/, routes/project-insights/)
+Projects (controllers/projects/, routes/projects/)
+Schedule (controllers/schedule/, routes/schedule/)
+Test (controllers/test/, routes/test/)
+Utility (controllers/utility/, routes/utility/)
+F. Update Main Route Registry
+Update server/src/routes/index.ts to import and register ALL new modular routes
+
+G. Update Server Entry Point
+Ensure server/index.ts properly imports and uses the new modular route structure
+
+2. Frontend Component Migration
+A. Updated Tool Components
+Migrate from New BuildAIde/client/src/components/:
+
+ai-assistant/ (all chat components)
+bid-generator/ (advance-form, basic-form, detailed-scope-breakdown, mode-toggle, result-section)
+budget-planner/ (all budget components)
+contractor-comparison/ (all quote comparison components)
+expense-trackor/ (all expense tracking components)
+homeowner-chat/ (chat-input, chat-messages, feature-overview)
+B. Updated Home/Landing Components
+Migrate from New BuildAIde/client/src/:
+
+pages/home-new/index.tsx
+sections/home-new/ (all sections: choose-use, footer, hero, our-work-process, testimonials, what-we-do)
+components/home-new/tool-card/tool-card.tsx
+C. Dashboard Components
+Migrate dashboard-related components from New BuildAIde/client/src/components/dashboard/pages/
+
+3. Interface & Type Definitions
+Migrate all interfaces from New BuildAIde/server/src/interfaces/:
+
+bid-proposal/index.ts
+bench-marketing/benchMarketing.interface.ts
+estimate/estimate.interface.ts
+market/market.interface.ts
+projects/projects.interface.ts
+property-analysis/propertyAnalysis.interface.ts
+property-search/propertySearch.interface.ts
+Migrate frontend interfaces from New BuildAIde/client/src/interfaces/
+
+4. Utility & Helper Functions
+Migrate from New BuildAIde/server/src/utils/:
+
+ApiError.ts
+ApiResponse.ts
+generate-day-ago.ts
+generate-market-fresh-data.ts
+helperFunctions.ts
+5. Constants & Configuration
+Migrate from New BuildAIde/server/src/constants/:
+
+demo-model.contant.ts
+market-insight.constant.ts
+material-prices.constant.ts
+mock-data.ts
+region.constant.ts
+6. Remove Old Monolithic Files
+DELETE the following old architecture files after migration is complete:
+
+server/ai.ts (1000+ lines - replaced by modular ai service)
+server/routes.ts (replaced by modular routes)
+server/costEngine.ts (replaced by modular cost engine)
+server/benchmarking.ts
+server/mockData.ts
+server/propertyAnalysis.ts
+server/propertyDataService.ts
+7. Update Imports Throughout Codebase
+Update all import statements in:
+
+Client pages to use new component paths
+Server files to use new service/controller paths
+Ensure no broken imports remain
+8. Testing Checklist
+After migration, verify:
+
+✅ All tools load without errors
+✅ AI endpoints respond correctly
+✅ Cost estimation works with new engine
+✅ Property analysis functions properly
+✅ Material pricing loads correctly
+✅ No console errors related to missing modules
+✅ Landing page displays all tools correctly
+EXCLUSIONS (DO NOT MIGRATE):
+❌ controllers/auth/auth.controller.ts
+❌ routes/auth/auth.routes.ts
+❌ services/email-service/email.service.ts
+❌ components/auth/ (all auth components)
+❌ Any authentication-related hooks, services, or utilities
+VALIDATION:
+After migration, confirm:
+
+No errors in console on app startup
+All tool pages accessible and functional
+AI responses working across all tools
+Database schema compatibility maintained
+Environment variables properly referenced
+PRIORITY ORDER:
+
+AI services & prompts (core functionality)
+Cost engine & property services (critical features)
+All remaining controllers/routes
+Frontend components
+Cleanup old files
+Update imports & test
