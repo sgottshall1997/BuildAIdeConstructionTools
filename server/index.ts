@@ -1,9 +1,12 @@
 import express, { type Request, Response, NextFunction } from "express";
-import { registerRoutes } from "./routes";
+import { createServer } from "http";
 import { setupVite, serveStatic, log } from "./vite";
 import { demoModeMiddleware, isDemoModeEnabled } from "./demoMode";
+import { router } from "./src/routes/index";
 
 const app = express();
+const server = createServer(app);
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
@@ -45,7 +48,7 @@ app.use((req, res, next) => {
 
 (async () => {
   // Register API routes FIRST to ensure they have absolute priority
-  console.log('Setting up priority API routing...');
+  console.log('Setting up priority API routing with new modular architecture...');
   
   // Priority API middleware - handle all /api/* routes before anything else
   app.use('/api', (req, res, next) => {
@@ -53,7 +56,8 @@ app.use((req, res, next) => {
     next();
   });
   
-  const server = await registerRoutes(app);
+  // Use new modular routes from server/src/routes/index.ts
+  app.use('/api', router);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
@@ -78,7 +82,7 @@ app.use((req, res, next) => {
   const port = 5000;
   
   // Debug API routes
-  console.log('API routes registered. Testing /api/test-openai endpoint...');
+  console.log('New modular API routes registered successfully');
   server.listen({
     port,
     host: "0.0.0.0",
