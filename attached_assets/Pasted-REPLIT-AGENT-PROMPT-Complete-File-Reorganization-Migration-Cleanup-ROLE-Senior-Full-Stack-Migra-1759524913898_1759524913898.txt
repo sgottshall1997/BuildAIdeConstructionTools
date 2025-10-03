@@ -1,0 +1,145 @@
+REPLIT AGENT PROMPT: Complete File Reorganization & Migration Cleanup
+
+ROLE: Senior Full-Stack Migration Architect & File Organization Specialist
+
+OBJECTIVE: Perform a complete file reorganization to consolidate all old code into OldToolCode/, verify the migration from New BuildAIde/ to root is complete, fix all broken imports/links, and ensure the application runs seamlessly.
+
+PHASE 1: AUDIT & INVENTORY
+Step 1: Identify All Old Files
+Scan the root directory and identify ALL files that should be moved to OldToolCode/:
+
+Any duplicate files that exist in both root and New BuildAIde/
+Old unused components, pages, or utilities
+Legacy server files that have been replaced by the new modular architecture
+Any files with -old, -legacy, or -backup suffixes
+Unused route files, mock data, or deprecated services
+Step 2: Verify New BuildAIde Migration Status
+Check if ALL necessary files from New BuildAIde/ have been properly migrated to root:
+
+✅ Compare New BuildAIde/client/src/ with client/src/
+✅ Compare New BuildAIde/server/src/ with server/src/
+✅ Verify all routes, controllers, services, and components are present in root
+✅ Check for any missing files that need to be copied over
+PHASE 2: FILE REORGANIZATION
+Move ALL Old Files to OldToolCode
+Create a comprehensive migration that moves:
+
+Old Server Files (if not already moved):
+
+Any remaining files in root server/ that are duplicates of server/src/ files
+Legacy route files
+Old mock data files
+Deprecated service files
+Old Client Files (if not already moved):
+
+Any duplicate components in client/src/components/
+Old page files that have been replaced
+Legacy layout files
+Deprecated hooks or utilities
+Create Clean Structure in OldToolCode:
+
+OldToolCode/
+├── client/
+│   └── [old client files]
+├── server/
+│   └── [old server files]
+└── README.md (explain what's archived here)
+PHASE 3: FIX ALL IMPORTS & LINKS
+Step 1: Fix Server-Side Imports
+Scan and fix ALL import statements in server/src/:
+
+Update any imports pointing to old file locations
+Ensure all controller imports match the new modular structure
+Verify service imports are correct
+Fix any route imports in server/src/routes/index.ts
+Step 2: Fix Client-Side Imports
+Scan and fix ALL import statements in client/src/:
+
+Update component imports to match new file structure
+Fix page imports in App.tsx
+Verify all hook imports are correct
+Update asset/SVG imports to use correct paths
+Fix any @/ alias imports that may be broken
+Step 3: Verify Critical Files
+Ensure these critical files are properly configured:
+
+client/src/App.tsx - all routes pointing to correct page components
+server/src/routes/index.ts - all routes properly registered
+server/index.ts - properly importing from server/src/server.ts
+vite.config.ts - alias paths are correct
+tsconfig.json - path mappings are accurate
+PHASE 4: FIX KNOWN ISSUES
+Issue 1: Missing homeownerTool Export
+Console Error: The requested module '/src/mock-data.ts' does not provide an export named 'homeownerTool'
+
+Fix by either:
+
+Adding the missing export to client/src/mock-data.ts, OR
+Removing references to homeownerTool if it's no longer needed
+Issue 2: React Key Prop Warnings
+Console Warning: "Each child in a list should have a unique key prop" in OurValues component
+
+Fix in client/src/sections/our-values/index.tsx:
+
+Add unique key props to all mapped array items
+Issue 3: Invalid React Fragment Prop
+Console Warning: "Invalid prop data-replit-metadata supplied to React.Fragment" in OurWorkProcess
+
+Fix in client/src/sections/home-new/our-work-process.tsx:
+
+Remove invalid props from React.Fragment or use a div wrapper instead
+PHASE 5: VERIFY & TEST
+Automated Checks
+Run these verification steps:
+
+Check for Broken Imports:
+
+npm run check
+Verify No Duplicate Routes:
+
+Scan client/src/App.tsx for duplicate route definitions
+Check server/src/routes/index.ts for duplicate route registrations
+Test All Critical Pages Load:
+
+/ (landing page)
+/dashboard
+/homeowner-dashboard
+/bid-estimator
+/ai-assistant
+All tool pages
+Verify API Endpoints:
+
+Test that all /api/* endpoints respond correctly
+Verify modular routes are properly registered
+PHASE 6: CLEANUP & DOCUMENTATION
+Final Cleanup Tasks
+Delete New BuildAIde/ directory entirely (after confirming all files are migrated)
+Create OldToolCode/README.md explaining archived code
+Update root README.md with new project structure
+Remove any unused dependencies from package.json
+Clean up any temporary files or logs
+Create Migration Summary Document
+Generate a file MIGRATION_COMPLETE.md that includes:
+
+List of all files moved to OldToolCode/
+List of files migrated from New BuildAIde/ to root
+Any breaking changes or important notes
+Updated project structure diagram
+DELIVERABLES
+At completion, ensure:
+
+✅ ALL old files are organized in OldToolCode/
+✅ New BuildAIde/ directory is removed
+✅ ALL imports are working (no console errors about missing modules)
+✅ ALL routes are properly connected
+✅ React warnings are fixed (key props, fragment props)
+✅ Application runs without errors on npm run dev
+✅ All tools are accessible and functional
+✅ Documentation is updated
+IMPORTANT RULES:
+
+DO NOT delete any files without moving them to OldToolCode/ first
+DO NOT modify .replit, vite.config.ts, or package.json unless absolutely necessary
+ALWAYS verify imports after moving files
+ALWAYS test the application after each major change
+Keep a log of all files moved/modified for the migration summary
