@@ -29,7 +29,7 @@ import { Request, Response } from "express";
 import path from "path";
 import fs from 'fs';
 import OpenAI from "openai";
-import 'dotenv'
+import 'dotenv/config';
 import { AIAssistantPrompt } from "../../ai-prompts/ai-assistant/ai-assistant-prompt.js";
 import { permitGuidancePrompt } from "../../ai-prompts/permit-guidance/index.js";
 import { openaiInstance } from "../../openAi-instance/index.js";
@@ -484,7 +484,10 @@ export const generateProjectEstimateHandler = async (req: Request, res: Response
             stories: storyCount,
             scopeOfWork: scopeOfWork?.trim() || "",
             qualityLevel: qualityLevel?.trim() || "",
-            timelineMonths: timeline
+            timelineMonths: timeline,
+            siteAccessDifficulty: "normal",
+            requiresInsurance: true,
+            projectUrgency: "normal"
         }
         );
 
