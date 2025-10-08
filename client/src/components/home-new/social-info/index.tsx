@@ -1,4 +1,4 @@
-import { email, phone } from '@/assets/svg';
+import { email } from '@/assets/svg';
 import React from 'react'
 import SocialButtons from './social-buttons';
 
@@ -9,10 +9,6 @@ const SocialInfo = () => {
                 <div className='flex gap-3'>
                     <img className='w-[22px] h-[22px]' src={email} alt='email' />
                     <p>buildalde@gmail.com</p>
-                </div>
-                <div className='flex gap-3'>
-                    <img className='w-[22px] h-[22px]' src={phone} alt='phone' />
-                    <p>000-000-000</p>
                 </div>
             </div>
 
